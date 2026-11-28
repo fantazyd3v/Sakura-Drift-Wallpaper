@@ -18,6 +18,8 @@ tones = (
     "0RPSABEGHKMQW869",
     "#%@&$",
 )
+letter_tones = tuple("".join(mark for mark in tone if mark.isalpha()) for tone in tones)
+other_tones = tuple("".join(mark for mark in tone if not mark.isalpha()) for tone in tones)
 with Image.open(root / "artwork/reference.png") as source:
     # The attachment has a horizontal smear above the branch. Cut it before sampling.
     artwork = source.convert("RGB").crop((0, 11, source.width, source.height))
@@ -34,7 +36,9 @@ for row in range(sampled.height):
         if red < 18 or luminance < 10 or red < blue + 1:
             continue
         tone = min(len(tones) - 1, int(len(tones) * (luminance / 255) ** .74))
-        glyph = glyphs.index(rng.choice(tones[tone]))
+        letters = letter_tones[tone]
+        palette = letters if letters and rng.random() < .14 else other_tones[tone]
+        glyph = glyphs.index(rng.choice(palette))
         lift = 1.17 + .28 * (1 - luminance / 255)
         colors = [min(255, round(channel * lift)) for channel in (red, green, blue)]
         x = min(width - 1, col * step + step // 2)

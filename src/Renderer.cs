@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Sakura Drift Wallpaper")]
 [assembly: AssemblyDescription("A gently swaying sakura branch and falling glyph petals")]
-[assembly: AssemblyVersion("1.0.3.0")]
+[assembly: AssemblyVersion("1.0.4.0")]
 
 internal static class Program
 {
@@ -243,7 +243,7 @@ internal sealed class Scene : IDisposable
                 };
                 if (dot.X >= width || dot.Y >= height || dot.Glyph >= GlyphAtlas.Characters.Length)
                     throw new InvalidDataException("A sakura point is outside the scene.");
-                dot.Shimmer = new GlyphShimmer((uint)(i + 21001), .24, .44);
+                dot.Shimmer = new GlyphShimmer((uint)(i + 21001), .43, .65);
                 branch[i] = dot;
             }
         }
@@ -262,9 +262,9 @@ internal sealed class Scene : IDisposable
                 Phase = random.NextDouble() * Turn,
                 Size = .84 + random.NextDouble() * .65,
                 Light = .67 + random.NextDouble() * .29,
-                Center = new GlyphShimmer((uint)(3 * i + 701), .14, .29),
-                Left = new GlyphShimmer((uint)(3 * i + 702), .14, .29),
-                Right = new GlyphShimmer((uint)(3 * i + 703), .14, .29)
+                Center = new GlyphShimmer((uint)(3 * i + 701), .29, .46),
+                Left = new GlyphShimmer((uint)(3 * i + 702), .29, .46),
+                Right = new GlyphShimmer((uint)(3 * i + 703), .29, .46)
             };
         }
     }
