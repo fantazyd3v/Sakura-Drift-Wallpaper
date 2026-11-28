@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Sakura Drift Wallpaper")]
 [assembly: AssemblyDescription("A gently swaying sakura branch and falling glyph petals")]
-[assembly: AssemblyVersion("1.0.4.0")]
+[assembly: AssemblyVersion("1.0.5.0")]
 
 internal static class Program
 {
@@ -282,7 +282,7 @@ internal sealed class Scene : IDisposable
             buffer = new Bitmap(target.Width, target.Height, PixelFormat.Format32bppPArgb);
         }
 
-        float scale = Math.Min(target.Width / (float)DesignWidth, target.Height / (float)DesignHeight);
+        float scale = .96f * Math.Min(target.Width / (float)DesignWidth, target.Height / (float)DesignHeight);
         float left = (target.Width - DesignWidth * scale) / 2;
         float top = (target.Height - DesignHeight * scale) / 2;
         double t = Cycle(time);
