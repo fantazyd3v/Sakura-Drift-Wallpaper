@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Sakura Drift Wallpaper")]
 [assembly: AssemblyDescription("A gently swaying sakura branch and falling glyph petals")]
-[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyVersion("1.0.3.0")]
 
 internal static class Program
 {
@@ -205,7 +205,7 @@ internal sealed class Scene : IDisposable
         new PointF(471, 277), new PointF(286, 262), new PointF(463, 67),
         new PointF(251, 271), new PointF(696, 34), new PointF(465, 164)
     };
-    private readonly GlyphAtlas branchGlyphs = new GlyphAtlas(FontStyle.Bold, .72);
+    private readonly GlyphAtlas branchGlyphs = new GlyphAtlas(FontStyle.Regular, .95);
     private readonly GlyphAtlas petalGlyphs = new GlyphAtlas(FontStyle.Bold, .68);
     private readonly BranchPoint[] branch;
     private readonly Petal[] petals;
@@ -289,7 +289,7 @@ internal sealed class Scene : IDisposable
         double sway = Turn * t / LoopSeconds;
         float bend = (float)(.78 * Math.Sin(2 * sway) + .22 * Math.Sin(3 * sway + .6));
         float drift = (float)(.80 * Math.Sin(2 * sway + .86) + .20 * Math.Sin(3 * sway));
-        branchGlyphs.Prepare(Math.Max(2, (int)Math.Round(4.3 * scale)));
+        branchGlyphs.Prepare(Math.Max(2, (int)Math.Round(4.65 * scale)));
         petalGlyphs.Prepare(Math.Max(2, (int)Math.Round(4.0 * scale)));
 
         using (var canvas = Graphics.FromImage(buffer)) canvas.Clear(Color.Black);
@@ -368,7 +368,7 @@ internal sealed class Scene : IDisposable
 
 internal sealed class GlyphAtlas
 {
-    public const string Characters = ".:+*o0#%@";
+    public const string Characters = ".:+*o0#%@,;'\"-_/|=~^!ilrtfjcvxyzsuknLTFJ2741aebdghpqwOCDUXYVNZ35RPSABEGHKMQW869&$";
     private readonly FontStyle style;
     private readonly double inkGamma;
     private byte[][] glyphs;

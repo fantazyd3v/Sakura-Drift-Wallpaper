@@ -4,19 +4,27 @@ from pathlib import Path
 import random
 import struct
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 
 root = Path(__file__).resolve().parent.parent
 width, height = 736, 414
-glyphs = ".:+*o0#%@"
+glyphs = ".:+*o0#%@,;'\"-_/|=~^!ilrtfjcvxyzsuknLTFJ2741aebdghpqwOCDUXYVNZ35RPSABEGHKMQW869&$"
+tones = (
+    ".,;'\"-_",
+    ":/|=~^!ilrtfj",
+    "+*cvxyzsuknLTFJ2741",
+    "oaebdghpqwOCDUXYVNZ35",
+    "0RPSABEGHKMQW869",
+    "#%@&$",
+)
 with Image.open(root / "artwork/reference.png") as source:
     # The attachment has a horizontal smear above the branch. Cut it before sampling.
     artwork = source.convert("RGB").crop((0, 11, source.width, source.height))
     artwork = artwork.resize((width, height), Image.Resampling.LANCZOS)
 
 step = 3
-sampled = artwork.reduce(step)
+sampled = artwork.reduce(step).filter(ImageFilter.UnsharpMask(radius=.75, percent=32, threshold=5))
 rng = random.Random(42)
 points = bytearray()
 for row in range(sampled.height):
@@ -25,8 +33,9 @@ for row in range(sampled.height):
         luminance = .24 * red + .63 * green + .13 * blue
         if red < 18 or luminance < 10 or red < blue + 1:
             continue
-        glyph = min(len(glyphs) - 1, int(1 + 6.0 * (luminance / 255) ** .70 + rng.random() * 1.8))
-        lift = 1.12 + .47 * (1 - luminance / 255)
+        tone = min(len(tones) - 1, int(len(tones) * (luminance / 255) ** .74))
+        glyph = glyphs.index(rng.choice(tones[tone]))
+        lift = 1.17 + .28 * (1 - luminance / 255)
         colors = [min(255, round(channel * lift)) for channel in (red, green, blue)]
         x = min(width - 1, col * step + step // 2)
         y = min(height - 1, row * step + step // 2)
